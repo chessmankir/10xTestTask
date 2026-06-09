@@ -3,6 +3,7 @@
 @use "./blocks/search";
 @use "./blocks/navigation";
 @use "./blocks/card";
+@use "./blocks/load-more";
 
 body {
   font-family: 'Lato', sans-serif;

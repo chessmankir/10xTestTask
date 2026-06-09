@@ -8,6 +8,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 
     <title>Online Courses</title>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/data/categories.js"></script>
+    <script src="./js/data/courses.js"></script>
+
+    <script src="./js/blocks/course-card.js"></script>
+    <script src="./js/blocks/load-more.js"></script>
+    <script src="./js/blocks/filters.js"></script>
+    <script src="./js/blocks/courses.js"></script>
 
     <link rel="stylesheet" href="./css/main.css">
 </head>
@@ -22,76 +30,13 @@
             </header>
 
             <div class="courses__controls">
-                <ul class="filters">
-                    <li class="filters__item">
-                        <button
-                                class="filters__button filters__button--active"
-                                type="button"
-                                data-category="all"
-                        >
-                            All
-                            <sup class="filters__count">17</sup>
-                        </button>
-                    </li>
+                <ul class="filters" id="filters">
 
-                    <li class="filters__item">
-                        <button
-                                class="filters__button"
-                                type="button"
-                                data-category="marketing"
-                        >
-                            Marketing
-                            <sup class="filters__count">4</sup>
-                        </button>
-                    </li>
-
-                    <li class="filters__item">
-                        <button
-                                class="filters__button"
-                                type="button"
-                                data-category="management"
-                        >
-                            Management
-                            <sup class="filters__count">3</sup>
-                        </button>
-                    </li>
-
-                    <li class="filters__item">
-                        <button
-                                class="filters__button"
-                                type="button"
-                                data-category="hr"
-                        >
-                            HR &amp; Recruiting
-                            <sup class="filters__count">5</sup>
-                        </button>
-                    </li>
-
-                    <li class="filters__item">
-                        <button
-                                class="filters__button"
-                                type="button"
-                                data-category="design"
-                        >
-                            Design
-                            <sup class="filters__count">2</sup>
-                        </button>
-                    </li>
-
-                    <li class="filters__item">
-                        <button
-                                class="filters__button"
-                                type="button"
-                                data-category="development"
-                        >
-                            Development
-                            <sup class="filters__count">3</sup>
-                        </button>
-                    </li>
                 </ul>
 
                 <label class="search courses__search">
                     <input
+                            id="courseSearch"
                             class="search__input"
                             type="search"
                             placeholder="Search course..."
@@ -101,132 +46,40 @@
                 </label>
             </div>
 
-            <div class="courses__grid">
-                <article class="course-card">
-                    <div class="course-card__image"></div>
+            <div class="courses__grid" id="coursesGrid">
+            </div>
 
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--marketing">
-              Marketing
-          </span>
+            <div class="courses__load-more" id="loadMoreWrapper">
+                <button class="load-more" id="loadMoreButton" type="button">
+                    <svg
+                            class="load-more__icon"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M2.09961 2C2.65189 2 3.09961 2.44772 3.09961 3V7.43632C4.75764 4.20928 8.11959 2 11.9996 2C16.3552 2 20.058 4.78413 21.4303 8.66675C21.6144 9.18747 21.3414 9.75879 20.8207 9.94284C20.3 10.1269 19.7287 9.85396 19.5446 9.33325C18.4459 6.22472 15.4813 4 11.9996 4C9.03957 4 6.45326 5.60799 5.06955 8H8.09957C8.65186 8 9.09957 8.44772 9.09957 9C9.09957 9.55228 8.65186 10 8.09957 10H2.09961C1.54732 10 1.09961 9.55228 1.09961 9V3C1.09961 2.44772 1.54732 2 2.09961 2Z"
+                                fill="currentColor"
+                        />
+                        <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M3.17664 14.0572C3.69736 13.8731 4.26868 14.146 4.45273 14.6668C5.55144 17.7753 8.51608 20 11.9978 20C14.9578 20 17.5441 18.392 18.9278 16H15.8978C15.3455 16 14.8978 15.5523 14.8978 15C14.8978 14.4477 15.3455 14 15.8978 14H21.8977C22.45 14 22.8977 14.4477 22.8977 15V21C22.8977 21.5523 22.45 22 21.8977 22C21.3455 22 20.8977 21.5523 20.8977 21V16.5637C19.2397 19.7907 15.8778 22 11.9978 22C7.64215 22 3.93936 19.2159 2.56705 15.3332C2.383 14.8125 2.65593 14.2412 3.17664 14.0572Z"
+                                fill="currentColor"
+                        />
+                    </svg>
 
-                        <h2 class="course-card__title">
-                            The Ultimate Google Ads Training Course
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$100</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Jerome Bell</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="course-card">
-                    <div class="course-card__image"></div>
-
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--management">
-              Management
-          </span>
-
-                        <h2 class="course-card__title">
-                            Product Management Fundamentals
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$480</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Marvin McKinney</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="course-card">
-                    <div class="course-card__image"></div>
-
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--hr">
-              HR & Recruiting
-          </span>
-
-                        <h2 class="course-card__title">
-                            HR Management and Analytics
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$200</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Lesli Alexander Li</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="course-card">
-                    <div class="course-card__image"></div>
-
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--marketing">
-              Marketing
-          </span>
-
-                        <h2 class="course-card__title">
-                            The ultimate Google Ads Training Course
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$100</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Jerome Bell</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="course-card">
-                    <div class="course-card__image"></div>
-
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--design">
-              Design
-          </span>
-
-                        <h2 class="course-card__title">
-                            Graphic Design Basic
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$500</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Guy Hawkins</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="course-card">
-                    <div class="course-card__image"></div>
-
-                    <div class="course-card__content">
-          <span class="course-card__badge course-card__badge--management">
-              Management
-          </span>
-
-                        <h2 class="course-card__title">
-                            Business Development Management
-                        </h2>
-
-                        <div class="course-card__info">
-                            <span class="course-card__price">$400</span>
-                            <span class="course-card__divider"></span>
-                            <span class="course-card__speaker">by Dianne Russel</span>
-                        </div>
-                    </div>
-                </article>
+                    <span class="load-more__text">Load more</span>
+                </button>
             </div>
 
         </div>
     </section>
 </main>
 
-<script src="./js/main.js"></script>
 </body>
 </html>

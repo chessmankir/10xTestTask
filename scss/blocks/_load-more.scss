@@ -1,0 +1,27 @@
+.courses__load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.courses__load-more.is-hidden {
+  display: none;
+}
+
+.load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+
+  color: #424551;
+
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 160%;
+}
+
+.load-more__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
