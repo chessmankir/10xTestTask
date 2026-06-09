@@ -1,0 +1,11 @@
+@use "./base/reset";
+@use "./blocks/courses";
+@use "./blocks/search";
+@use "./blocks/navigation";
+@use "./blocks/card";
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: #1E212C;
+  background-color: #FFFFFF;
+}

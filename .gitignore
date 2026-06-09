@@ -1,47 +1,24 @@
-# Dependencies
-node_modules/
-
-# Build
-dist/
-build/
-
-# IDE
-.idea/
-.vscode/
-
 # Logs
-logs/
+logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# Environment
-.env
-.env.local
-.env.*.local
+node_modules
+dist
+dist-ssr
+*.local
 
-# OS
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
 .DS_Store
-Thumbs.db
-
-# Cache
-.cache/
-.parcel-cache/
-.vite/
-
-# Coverage
-coverage/
-
-# Temporary files
-*.tmp
-*.temp
-
-# JetBrains
-*.iml
-
-# Runtime
-*.pid
-*.seed
-*.pid.lock
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
