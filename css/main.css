@@ -130,7 +130,7 @@ textarea {
   margin-top: 80px;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .courses__controls {
     flex-direction: column;
     align-items: stretch;
@@ -139,16 +139,34 @@ textarea {
   .courses__search {
     order: -1;
     width: 100%;
-    flex: none;
+    max-width: 100%;
+    flex: 0 0 auto;
     margin-left: 0;
   }
-  .courses__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .courses__search.search {
+    width: 100%;
+    max-width: 100%;
+  }
+  .courses__search .search__input {
+    width: 100%;
+  }
+  .filters {
+    justify-content: center;
   }
 }
 @media (max-width: 680px) {
   .courses__grid {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .filters {
+    justify-content: flex-start;
+  }
+  .filters__button {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 14px;
   }
 }
 .search {
@@ -204,16 +222,6 @@ textarea {
   transform-origin: center;
 }
 
-@media (max-width: 1180px) {
-  .courses__search {
-    width: 100%;
-    flex: none;
-    margin-left: 0;
-  }
-  .search {
-    width: 100%;
-  }
-}
 .filters {
   display: flex;
   align-items: center;

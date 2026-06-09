@@ -63,7 +63,7 @@
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .courses {
     &__controls {
       flex-direction: column;
@@ -74,13 +74,23 @@
     &__search {
       order: -1;
       width: 100%;
-      flex: none;
+      max-width: 100%;
+      flex: 0 0 auto;
       margin-left: 0;
     }
+  }
 
-    &__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .courses__search.search {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .courses__search .search__input {
+    width: 100%;
+  }
+
+  .filters {
+    justify-content: center;
   }
 }
 
@@ -88,6 +98,18 @@
   .courses {
     &__grid {
       grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    justify-content: flex-start;
+
+    &__button {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
     }
   }
 }
